@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7pop - Encryptor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="encrypt.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>7pop [Encryptor]</h1>
+        </div>
+
+        <div class="card">
+            <div class="drop-grid">
+                <!-- Dropzone for raw video -->
+                <div class="dropzone" id="dz-video" style="grid-column: span 2;">
+                    <input type="file" id="input-video" accept="video/*, .pdf, application/pdf, image/*">
+                    <div class="dropzone-title">Source File (Video/PDF/Image)</div>
+                    <div class="dropzone-subtitle">Drag video, PDF, or image file or click to load</div>
+                    <div class="dropzone-filename" id="video-name" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <button id="btn-encrypt" class="btn" disabled>
+                    Encrypt Video
+                </button>
+            </div>
+
+            <div class="error-banner" id="error-banner">
+                <span id="error-text">An error occurred during encryption.</span>
+            </div>
+
+            <div class="success-banner" id="success-banner">
+                Video encrypted successfully! Download starting...
+            </div>
+
+            <div class="progress-wrapper" id="progress-wrapper">
+                <div class="progress-header">
+                    <span class="progress-status" id="progress-status">Preparing file...</span>
+                    <span class="progress-percentage" id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="stat-processed">Processed: 0MB / 0MB</span>
+                    <span id="stat-speed">Speed: -- MB/s</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

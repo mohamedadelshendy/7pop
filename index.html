@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7pop</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="glow-sphere glow-sphere-1"></div>
+    <div class="glow-sphere glow-sphere-2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>7pop</h1>
+        </div>
+
+        <div class="card">
+            <div class="drop-grid">
+                <!-- Dropzone for encrypted video -->
+                <div class="dropzone" id="dz-video">
+                    <input type="file" id="input-video" accept=".enc">
+                    <div class="dropzone-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                            <path d="m21 8-4 4 4 4V8z" />
+                            <path d="M12 10H7v4h5v-4Z" />
+                        </svg>
+                    </div>
+                    <div class="dropzone-title">Encrypted File</div>
+                    <div class="dropzone-subtitle">Drag video.enc or click to load</div>
+                    <div class="dropzone-filename" id="video-name" style="display: none;"></div>
+                </div>
+
+                <!-- Dropzone for polymorphic decoder -->
+                <div class="dropzone" id="dz-decoder">
+                    <input type="file" id="input-decoder" accept=".js">
+                    <div class="dropzone-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <path d="M8 13h8" />
+                            <path d="M8 17h8" />
+                            <path d="M10 9H8" />
+                        </svg>
+                    </div>
+                    <div class="dropzone-title">Decoder JS</div>
+                    <div class="dropzone-subtitle">Drag decoder.js or click to load</div>
+                    <div class="dropzone-filename" id="decoder-name" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <button id="btn-decrypt" class="btn" disabled>
+                    Decrypt & Download File
+                </button>
+            </div>
+
+            <div class="error-banner" id="error-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span id="error-text">An error occurred during decryption.</span>
+            </div>
+
+            <div class="success-banner" id="success-banner">
+                Video decrypted and downloaded successfully! Cleanup complete.
+            </div>
+
+            <div class="progress-wrapper" id="progress-wrapper">
+                <div class="progress-header">
+                    <span class="progress-status" id="progress-status">Initializing worker...</span>
+                    <span class="progress-percentage" id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="stat-processed">Processed: 0MB / 0MB</span>
+                    <span id="stat-speed">Speed: -- MB/s</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
