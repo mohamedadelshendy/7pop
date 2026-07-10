@@ -116,8 +116,6 @@ We believe that privacy is a fundamental human right, and cryptography should be
 
 Contributions are welcome! Whether you're optimizing the Web Worker loop, adding support for new fallback APIs, or expanding the polymorphic Python generator, please feel free to open an issue or submit a pull request.
 
-**License:** Distributed under the MIT License. See `LICENSE` for more information.
-
 <br>
 
 <div align="center">
